@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBfitness — Health, Fitness & Lifestyle</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb, #d4fc79);
+            background-size: 400% 400%;
+            animation: gradientBG 14s ease infinite;
+            color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 14px;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            max-width: 480px;
+            width: 100%;
+            padding: 32px 24px 24px;
+            border-radius: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #2e7d32, #00b09b, #96c93d);
+        }
+
+        /* Laptop & Desktop Two-Column View */
+        @media (min-width: 820px) {
+            body {
+                padding: 40px 24px;
+            }
+            .container {
+                max-width: 960px;
+                display: grid;
+                grid-template-columns: 1fr 1.15fr;
+                gap: 40px;
+                padding: 44px 40px;
+                align-items: start;
+            }
+            .info-column {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                height: 100%;
+                padding-right: 12px;
+                border-right: 1px solid #eeeeee;
+            }
+            .footer-mobile {
+                display: none;
+            }
+            .footer-desktop {
+                display: block;
+                margin-top: auto;
+                padding-top: 20px;
+                border-top: 1px solid #eeeeee;
+                font-size: 13px;
+                color: #666666;
+                line-height: 1.6;
+            }
+            .footer-desktop strong {
+                color: #222222;
+                font-weight: 600;
+            }
+        }
+
+        /* Mobile View Footer Controls */
+        @media (max-width: 819px) {
+            .footer-desktop {
+                display: none;
+            }
+            .footer-mobile {
+                display: block;
+                margin-top: 22px;
+                padding-top: 16px;
+                border-top: 1px solid #eeeeee;
+                text-align: center;
+                font-size: 12px;
+                color: #666666;
+                line-height: 1.6;
+            }
+            .footer-mobile strong {
+                color: #222222;
+                font-weight: 600;
+            }
+        }
+
+        .header {
+            margin-bottom: 20px;
+        }
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+        .brand-logo {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid #e6e6e6;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+            flex-shrink: 0;
+        }
+        .brand-text h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+            color: #111111;
+            line-height: 1.2;
+        }
+        .header p {
+            font-size: 14.5px;
+            color: #555555;
+            line-height: 1.55;
+        }
+        .highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f8faf9;
+            border: 1px solid #e8efe9;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        @media (min-width: 820px) {
+            .highlights {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 18px;
+            }
+        }
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13px;
+            color: #333333;
+            line-height: 1.4;
+        }
+        .highlight-icon {
+            color: #2e7d32;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .programs-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 22px;
+        }
+        .program-tag {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #1b5e20;
+            background: #edf7ed;
+            border: 1px solid #d4ebd6;
+            padding: 5px 11px;
+            border-radius: 20px;
+        }
+        .form-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #111111;
+            margin-bottom: 16px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .row-2 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 380px) {
+            .row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #555555;
+            margin-bottom: 7px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #1a1a1a;
+            background-color: #ffffff;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        input::placeholder {
+            color: #a3a3a3;
+        }
+        input:focus {
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+        }
+        .goal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        @media (max-width: 360px) {
+            .goal-grid {
+                grid-template-columns: 1fr;
+            }
+            .goal-option.full-span {
+                grid-column: span 1 !important;
+            }
+        }
+        .goal-option {
+            position: relative;
+        }
+        .goal-option.full-span {
+            grid-column: span 2;
+        }
+        .goal-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .goal-card {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 12px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            background: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333333;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: none;
+            letter-spacing: 0;
+            margin-bottom: 0;
+            line-height: 1.25;
+            min-height: 44px;
+            user-select: none;
+        }
+        .goal-card:hover {
+            border-color: #b7dfc0;
+            background: #f9fdf9;
+        }
+        .goal-option input[type="radio"]:checked + .goal-card {
+            border-color: #2e7d32;
+            background: #e8f5e9;
+            color: #1b5e20;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.12);
+        }
+        .error-msg {
+            display: none;
+            color: #d32f2f;
+            font-size: 12.5px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #ffffff;
+            border: none;
+            padding: 16px;
+            font-size: 15.5px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            min-height: 50px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37, 211, 102, 0.36);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .fallback-box {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #1b5e20;
+        }
+        .fallback-box a {
+            display: inline-block;
+            margin-top: 6px;
+            font-weight: 700;
+            color: #0b6e4f;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="info-column">
+        <div>
+            <div class="header">
+                <div class="brand-row">
+                    <img src="Health and Happiness Wellness Centre Lotus.png" alt="Logo" class="brand-logo">
+                    <div class="brand-text">
+                        <h1>MBfitness</h1>
+                    </div>
+                </div>
+                <p>Transform your health, fitness &amp; lifestyle with science-backed nutrition and daily coaching.</p>
+            </div>
+
+            <div class="highlights">
+                <div class="highlight-item">
+                    <span class="highlight-icon">✓</span>
+                    <span>Free Full Body Composition Checkup</span>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-icon">✓</span>
+                    <span>Personalized Meal &amp; Nutrition Plan</span>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-icon">✓</span>
+                    <span>Daily Morning Live Workouts</span>
+                </div>
+                <div class="highlight-item">
+                    <span class="highlight-icon">✓</span>
+                    <span>1-on-1 Habit &amp; Lifestyle Support</span>
+                </div>
+            </div>
+
+            <div class="programs-strip">
+                <span class="program-tag">3-Day Free Trial</span>
+                <span class="program-tag">1-Day Fat Loss Workshop</span>
+                <span class="program-tag">10-Day Transformation</span>
+                <span class="program-tag">Work From Home Opportunity</span>
+            </div>
+        </div>
+
+        <div class="footer-desktop">
+            Coaches: <strong>Mamoni Bhandari &amp; Subhendu Bhandari</strong><br>
+            Online &amp; Offline Sessions &bull; <strong>8670085639 / 9933958071</strong>
+        </div>
+    </div>
+
+    <div class="form-column">
+        <div class="form-title">Start Your Wellness Journey</div>
+        <div id="leadForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group row-2">
+                <div>
+                    <label for="phone">WhatsApp Number</label>
+                    <input type="tel" id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number">
+                </div>
+                <div>
+                    <label for="age">Age</label>
+                    <input type="number" id="age" inputmode="numeric" min="10" max="100" placeholder="e.g. 30">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Select Your Primary Goal</label>
+                <div class="goal-grid" id="goalGrid">
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Weight Loss">
+                        <span class="goal-card">⚖️ Weight Loss</span>
+                    </label>
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Weight Gain">
+                        <span class="goal-card">💪 Weight Gain</span>
+                    </label>
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Energy & Fitness">
+                        <span class="goal-card">⚡ Energy &amp; Fitness</span>
+                    </label>
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Skin Health">
+                        <span class="goal-card">✨ Skin Health</span>
+                    </label>
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Digestive Health">
+                        <span class="goal-card">🌿 Digestive Health</span>
+                    </label>
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Heart Health">
+                        <span class="goal-card">❤️ Heart Health</span>
+                    </label>
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Bones & Joint Health">
+                        <span class="goal-card">🦴 Bones &amp; Joint Health</span>
+                    </label>
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Children's Nutrition">
+                        <span class="goal-card">🧒 Children's Nutrition</span>
+                    </label>
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Balanced Nutrition">
+                        <span class="goal-card">🥗 Balanced Nutrition</span>
+                    </label>
+                    <label class="goal-option">
+                        <input type="radio" name="goal" value="Sports Nutrition">
+                        <span class="goal-card">🏅 Sports Nutrition</span>
+                    </label>
+                    <label class="goal-option full-span">
+                        <input type="radio" name="goal" value="Income Opportunity & Lifestyle">
+                        <span class="goal-card">💼 Income Opportunity &amp; Lifestyle</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="error-msg" id="formError"></div>
+
+            <button type="button" class="btn" onclick="sendToWhatsApp()">
+                <span>Click to Book Free Consultation on WhatsApp</span>
+            </button>
+
+            <div class="fallback-box" id="fallbackBox">
+                Details saved! If WhatsApp didn't open automatically, tap below:<br>
+                <a id="directWaLink" href="#" target="_top">Open WhatsApp &amp; Send Message &rarr;</a>
+            </div>
+        </div>
+
+        <div class="footer-mobile">
+            Coaches: <strong>Mamoni Bhandari &amp; Subhendu Bhandari</strong><br>
+            Online &amp; Offline Sessions &bull; <strong>8670085639 / 9933958071</strong>
+        </div>
+    </div>
+</div>
+
+<script>
+    function sendToWhatsApp() {
+        var name = document.getElementById("name").value.trim();
+        var phone = document.getElementById("phone").value.replace(/\D/g, "");
+        var age = document.getElementById("age").value.trim() || "Not mentioned";
+        var selectedGoal = document.querySelector('input[name="goal"]:checked');
+        var formError = document.getElementById("formError");
+
+        if (!name) {
+            formError.textContent = "Please enter your full name.";
+            formError.style.display = "block";
+            return;
+        }
+        if (phone.length !== 10) {
+            formError.textContent = "Please enter a valid 10-digit WhatsApp number.";
+            formError.style.display = "block";
+            return;
+        }
+        if (!selectedGoal) {
+            formError.textContent = "Please select one of your primary goals above.";
+            formError.style.display = "block";
+            return;
+        }
+
+        formError.style.display = "none";
+
+        var goal = selectedGoal.value;
+        var coachNumber = "918670085639";
+        var scriptURL = "https://script.google.com/macros/s/AKfycbwve17ZnKPbn09Gk0b84G9iGdo42_qUPMX4n6YQqG4eIpVeUJNYwYhg5sBh3itV8APasA/exec";
+
+        // Send data to Google Sheets if URL is added
+        if (scriptURL && scriptURL.indexOf("http") === 0) {
+            fetch(scriptURL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: name,
+                    phone: phone,
+                    age: age,
+                    goal: goal
+                })
+            });
+        }
+
+        var message = "Hello Coaches Mamoni Bhandari & Subhendu Bhandari! I would like to book a free consultation and get more details from MBfitness.\n\n"
+                    + "*Name:* " + name + "\n"
+                    + "*Phone:* " + phone + "\n"
+                    + "*Age:* " + age + "\n"
+                    + "*My Goal:* " + goal;
+
+        var whatsappURL = "https://wa.me/" + coachNumber + "?text=" + encodeURIComponent(message);
+
+        var fallbackBox = document.getElementById("fallbackBox");
+        var directWaLink = document.getElementById("directWaLink");
+        directWaLink.href = whatsappURL;
+        fallbackBox.style.display = "block";
+
+        setTimeout(function() {
+            window.top.location.href = whatsappURL;
+        }, 400);
+    }
+</script>
+
+</body>
+</html>
